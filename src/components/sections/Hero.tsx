@@ -2,102 +2,124 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Parallax Effect */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/behandlungsraum.jpeg"
-          alt="Zeitinsel Behandlungsraum"
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0b2e]/70 via-[#1a0b2e]/80 to-[#1a0b2e]/95" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="glass-card p-8 md:p-16 max-w-3xl mx-auto"
-        >
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-[#d4af37] uppercase tracking-[3px] text-sm md:text-base mb-4"
-          >
-            Ruth-A. Schwendtner
-          </motion.p>
-
-          {/* Main Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-gradient-gold text-4xl md:text-6xl lg:text-7xl mb-6"
-            style={{ fontFamily: "Cinzel, serif" }}
-          >
-            ZEITINSEL
-          </motion.h1>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.6 }}
-            className="text-white/90 text-lg md:text-xl leading-relaxed font-light mb-10 max-w-xl mx-auto"
-          >
-            Wo französischer Luxus auf persönliche Herzlichkeit trifft.
-            <br />
-            <span className="text-white/70">
-              Dein Ankerplatz für Schönheit und Ruhe.
-            </span>
-          </motion.p>
-
-          {/* CTA Button */}
+    <section className="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.6 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="order-2 lg:order-1"
           >
-            <Link
-              href="#leistungen"
-              className="inline-block px-10 py-4 border border-[#d4af37] text-[#d4af37] uppercase tracking-[3px] text-sm hover:bg-[#d4af37] hover:text-black hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300"
+            <h1 className="text-4xl md:text-5xl lg:text-[68px] leading-tight mb-6">
+              Die Zeitinsel.
+            </h1>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="font-handwriting text-3xl md:text-4xl text-[#B599B5] mb-8"
             >
-              Angebote entdecken
-            </Link>
+              Ihr handgeschriebenes Versprechen an die Ruhe.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="text-[17px] text-[#543254]/80 mb-10 max-w-lg leading-relaxed"
+            >
+              Willkommen bei der Zeitinsel – Ihrem persönlichen Rückzugsort für Schönheit
+              und Entspannung. Hier steht die Zeit still, während Sie sich in erfahrene
+              Hände begeben.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.6 }}
+            >
+              <a
+                href="#leistungen"
+                className="inline-block px-8 py-4 border-2 border-[#543254] text-[#543254] bg-transparent
+                         tracking-widest text-sm hover:border-[#8C8673] hover:border-[3px]
+                         transition-all duration-300 group relative overflow-hidden"
+                style={{
+                  borderRadius: "255px 15px 225px 15px/15px 225px 15px 255px",
+                }}
+              >
+                <span className="relative z-10">MEHR ERFAHREN</span>
+              </a>
+            </motion.div>
           </motion.div>
-        </motion.div>
+
+          {/* Hero Image */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            className="order-1 lg:order-2 relative"
+          >
+            <div className="relative">
+              {/* Decorative frame */}
+              <div className="absolute -inset-4 border-2 border-[#B599B5] opacity-30"
+                   style={{ borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%" }} />
+
+              {/* Main image with organic shape */}
+              <div className="relative overflow-hidden aspect-[4/5]"
+                   style={{ borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%" }}>
+                <Image
+                  src="/images/behandlungsraum.jpg"
+                  alt="Behandlungsraum der Zeitinsel"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+                {/* Overlay gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#543254]/10 to-transparent" />
+              </div>
+
+              {/* Floating decorative elements */}
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-8 -right-8 w-24 h-24 opacity-20"
+              >
+                <svg viewBox="0 0 100 100" className="w-full h-full">
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="#B599B5" strokeWidth="1" />
+                  <circle cx="50" cy="50" r="35" fill="none" stroke="#B599B5" strokeWidth="1" />
+                  <circle cx="50" cy="50" r="25" fill="none" stroke="#B599B5" strokeWidth="1" />
+                </svg>
+              </motion.div>
+
+              {/* Small accent card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1, duration: 0.5 }}
+                className="absolute -bottom-6 -left-6 bg-[#F2EFE7] p-4 shadow-lg"
+                style={{ borderRadius: "255px 15px 225px 15px/15px 225px 15px 255px" }}
+              >
+                <p className="font-handwriting text-2xl text-[#543254]">
+                  Du bist herzlich willkommen!
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 border-2 border-[#d4af37]/50 rounded-full flex justify-center"
-        >
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1 h-3 bg-[#d4af37]/50 rounded-full mt-2"
+      {/* Background decorative waves */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 opacity-10 pointer-events-none">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none" className="w-full h-full">
+          <path
+            d="M0,50 Q150,0 300,50 T600,50 T900,50 T1200,50 V100 H0 Z"
+            fill="#B599B5"
           />
-        </motion.div>
-      </motion.div>
+        </svg>
+      </div>
     </section>
   );
 }

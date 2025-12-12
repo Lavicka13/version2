@@ -1,21 +1,19 @@
-import { Navigation } from "@/components/sections/Navigation";
+import Header from "@/components/layout/Header";
 import { Hero } from "@/components/sections/Hero";
-import { Welcome } from "@/components/sections/Welcome";
+import Philosophy from "@/components/sections/Philosophy";
 import { Services } from "@/components/sections/Services";
-import { SothysBanner } from "@/components/sections/SothysBanner";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
     <main>
-      <Navigation />
+      <Header />
       <Hero />
-      <Welcome />
+      <Philosophy />
       <Services />
-      <SothysBanner />
-      <Testimonials />
+      <About />
       <Contact />
       <Footer />
     </main>

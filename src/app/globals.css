@@ -6,11 +6,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-montserrat), 'Montserrat', sans-serif;
-  --font-display: var(--font-cinzel), 'Cinzel', serif;
-  --color-gold: var(--gold);
-  --color-lila: var(--lila);
-  --color-deep: var(--deep);
+  --font-serif: var(--font-merriweather), 'Merriweather', serif;
+  --font-body: var(--font-lora), 'Lora', serif;
+  --font-handwriting: var(--font-sacramento), 'Sacramento', cursive;
+  --color-plum: var(--plum);
+  --color-plum-light: var(--plum-light);
+  --color-violet: var(--violet);
+  --color-beige: var(--beige);
+  --color-olive: var(--olive);
+  --color-brown: var(--brown);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -47,44 +51,46 @@
 }
 
 :root {
-  /* Zeitinsel Color Palette */
-  --gold: #d4af37;
-  --lila: #8e65b5;
-  --deep: #1a0b2e;
-  --deep-light: #23113a;
+  /* Zeitinsel Color Palette - Warm & Handcrafted */
+  --plum: #543254;
+  --plum-light: #6b4a6b;
+  --violet: #B599B5;
+  --beige: #F2EFE7;
+  --olive: #8C8673;
+  --brown: #4D4034;
 
   --radius: 0.5rem;
-  --background: #1a0b2e;
-  --foreground: #f3f3f3;
-  --card: rgba(255, 255, 255, 0.05);
-  --card-foreground: #f3f3f3;
-  --popover: #23113a;
-  --popover-foreground: #f3f3f3;
-  --primary: #d4af37;
-  --primary-foreground: #000000;
-  --secondary: #8e65b5;
-  --secondary-foreground: #ffffff;
-  --muted: rgba(255, 255, 255, 0.1);
-  --muted-foreground: rgba(255, 255, 255, 0.7);
-  --accent: #8e65b5;
-  --accent-foreground: #ffffff;
+  --background: #F2EFE7;
+  --foreground: #543254;
+  --card: #F2EFE7;
+  --card-foreground: #543254;
+  --popover: #F2EFE7;
+  --popover-foreground: #543254;
+  --primary: #543254;
+  --primary-foreground: #F2EFE7;
+  --secondary: #B599B5;
+  --secondary-foreground: #543254;
+  --muted: #e8e4db;
+  --muted-foreground: #8C8673;
+  --accent: #B599B5;
+  --accent-foreground: #543254;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: #d4af37;
-  --chart-1: #d4af37;
-  --chart-2: #8e65b5;
-  --chart-3: #1a0b2e;
-  --chart-4: #f3f3f3;
-  --chart-5: #23113a;
-  --sidebar: #23113a;
-  --sidebar-foreground: #f3f3f3;
-  --sidebar-primary: #d4af37;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #8e65b5;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #d4af37;
+  --border: #543254;
+  --input: #543254;
+  --ring: #543254;
+  --chart-1: #543254;
+  --chart-2: #B599B5;
+  --chart-3: #8C8673;
+  --chart-4: #4D4034;
+  --chart-5: #F2EFE7;
+  --sidebar: #F2EFE7;
+  --sidebar-foreground: #543254;
+  --sidebar-primary: #543254;
+  --sidebar-primary-foreground: #F2EFE7;
+  --sidebar-accent: #B599B5;
+  --sidebar-accent-foreground: #543254;
+  --sidebar-border: #543254;
+  --sidebar-ring: #543254;
 }
 
 @layer base {
@@ -98,37 +104,160 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+    font-family: var(--font-lora), 'Lora', serif;
     overflow-x: hidden;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: soft-light;
+    background-color: var(--beige);
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-cinzel), 'Cinzel', serif;
+  h1 {
+    font-family: var(--font-merriweather), 'Merriweather', serif;
     font-weight: 400;
-    letter-spacing: 2px;
+    letter-spacing: 0.5px;
+    color: var(--plum);
+  }
+
+  h2 {
+    font-family: var(--font-merriweather), 'Merriweather', serif;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: var(--plum);
+  }
+
+  h3 {
+    font-family: var(--font-sacramento), 'Sacramento', cursive;
+    font-weight: 400;
+    color: var(--plum);
+  }
+
+  p {
+    font-family: var(--font-lora), 'Lora', serif;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--plum);
   }
 }
 
 /* Custom Utilities */
 @layer utilities {
-  .text-gradient-gold {
-    background: linear-gradient(to right, #fff, #d4af37);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .font-handwriting {
+    font-family: var(--font-sacramento), 'Sacramento', cursive;
   }
 
-  .glass-card {
-    backdrop-filter: blur(10px);
-    background: rgba(26, 11, 46, 0.4);
-    border: 1px solid rgba(212, 175, 55, 0.3);
+  .font-serif {
+    font-family: var(--font-merriweather), 'Merriweather', serif;
   }
 
-  .gold-border {
-    border: 1px solid rgba(212, 175, 55, 0.3);
+  .font-body {
+    font-family: var(--font-lora), 'Lora', serif;
   }
 
-  .gold-glow {
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  .text-plum {
+    color: #543254;
   }
+
+  .text-violet {
+    color: #B599B5;
+  }
+
+  .text-olive {
+    color: #8C8673;
+  }
+
+  .text-brown {
+    color: #4D4034;
+  }
+
+  .bg-beige {
+    background-color: #F2EFE7;
+  }
+
+  .bg-violet {
+    background-color: #B599B5;
+  }
+
+  .bg-plum {
+    background-color: #543254;
+  }
+
+  .border-plum {
+    border-color: #543254;
+  }
+
+  .border-violet {
+    border-color: #B599B5;
+  }
+
+  .border-olive {
+    border-color: #8C8673;
+  }
+
+  /* Sketchy border effect */
+  .sketchy-border {
+    position: relative;
+    border: 3px solid #B599B5;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+
+  .sketchy-border-olive {
+    position: relative;
+    border: 2px solid #8C8673;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+
+  /* Wavy line */
+  .wavy-line {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 10'%3E%3Cpath d='M0,5 Q25,0 50,5 T100,5 T150,5 T200,5 T250,5 T300,5 T350,5 T400,5 T450,5 T500,5 T550,5 T600,5 T650,5 T700,5 T750,5 T800,5 T850,5 T900,5 T950,5 T1000,5 T1050,5 T1100,5 T1150,5 T1200,5' stroke='%23543254' stroke-width='1' fill='none'/%3E%3C/svg%3E") repeat-x;
+    height: 10px;
+  }
+
+  /* Organic image shape */
+  .organic-shape {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+
+  /* Paper texture background */
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: soft-light;
+    background-color: #F2EFE7;
+  }
+
+  /* Quote decoration */
+  .quote-decoration {
+    position: relative;
+  }
+
+  .quote-decoration::before,
+  .quote-decoration::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #8C8673, transparent);
+  }
+
+  .quote-decoration::before {
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+  }
+
+  .quote-decoration::after {
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+  }
+}
+
+/* Smooth scroll offset for fixed header */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: #B599B5;
+  color: #543254;
 }

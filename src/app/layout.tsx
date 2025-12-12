@@ -1,41 +1,50 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat } from "next/font/google";
+import { Merriweather, Lora, Sacramento } from "next/font/google";
 import "./globals.css";
 
-const cinzel = Cinzel({
+const merriweather = Merriweather({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cinzel",
+  weight: ["300", "400", "700"],
+  variable: "--font-merriweather",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "600"],
+  variable: "--font-lora",
+  display: "swap",
+});
+
+const sacramento = Sacramento({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-sacramento",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ZEITINSEL | Exklusive Wellness & Kosmetik in Blaufelden",
+  title: "ZEITINSEL | Schönheit & Wellness-Massagen in Blaufelden",
   description:
-    "Die Zeitinsel - Ihr Ankerplatz für Schönheit und Ruhe. Exklusive SOTHYS Gesichtsbehandlungen und Wellness-Massagen von Ruth-Annette Schwendtner in Blaufelden.",
+    "Die Zeitinsel - Ihr Ankerplatz für Schönheit und Ruhe. Exklusive SOTHYS Gesichtsbehandlungen und Wellness-Massagen von Ruth-A. Schwendtner, Kosmetikerin und Wellness-Massagetherapeutin in Blaufelden.",
   keywords: [
     "Kosmetik Blaufelden",
     "Wellness Massage Blaufelden",
     "SOTHYS Institut",
     "Gesichtsbehandlung",
-    "Ayurveda Massage",
+    "Rückenmassage",
     "Beautysalon Blaufelden",
     "Hautpflege",
     "Entspannung",
+    "Ruth-A. Schwendtner",
+    "Die Zeitinsel",
   ],
-  authors: [{ name: "Ruth-Annette Schwendtner" }],
+  authors: [{ name: "Ruth-A. Schwendtner" }],
   creator: "Die Zeitinsel",
   openGraph: {
-    title: "ZEITINSEL | Exklusive Wellness & Kosmetik",
+    title: "ZEITINSEL | Schönheit & Wellness-Massagen",
     description:
-      "Wo französischer Luxus auf persönliche Herzlichkeit trifft. Ihr Ankerplatz für Schönheit und Ruhe in Blaufelden.",
+      "Die Zeitinsel - Wo Zeit stehenbleibt und Entspannung beginnt. Kosmetik und Wellness-Massagen in Blaufelden.",
     url: "https://die-zeitinsel.de",
     siteName: "Die Zeitinsel",
     locale: "de_DE",
@@ -55,7 +64,7 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body
-        className={`${cinzel.variable} ${montserrat.variable} antialiased`}
+        className={`${merriweather.variable} ${lora.variable} ${sacramento.variable} antialiased`}
       >
         {children}
       </body>
